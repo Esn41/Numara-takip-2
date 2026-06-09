@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Numara Takip</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Numara Takip</h1>
+        <p>İki tarafın izniyle konum paylaşımı</p>
+      </div>
+      <span id="status" class="status">Açılıyor...</span>
+    </header>
+
+    <section class="card">
+      <h2>1) Kendi numaranı kaydet</h2>
+      <p class="muted">Örnek: 905551112233. Başında + kullanma.</p>
+      <div class="row">
+        <input id="myPhone" inputmode="tel" placeholder="Kendi numaran">
+        <button id="saveBtn">Kaydet</button>
+      </div>
+      <p id="profileInfo" class="info"></p>
+    </section>
+
+    <section class="card">
+      <h2>2) Takip isteği gönder</h2>
+      <div class="row">
+        <input id="targetPhone" inputmode="tel" placeholder="Karşı tarafın numarası">
+        <button id="sendBtn">İstek gönder</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Gelen istekler</h2>
+      <div id="requests" class="list empty">Henüz istek yok.</div>
+    </section>
+
+    <section class="card">
+      <h2>Konum paylaşımı</h2>
+      <div class="row">
+        <button id="startBtn">Konumu paylaş</button>
+        <button id="stopBtn" class="secondary">Durdur</button>
+      </div>
+      <p id="locInfo" class="info"></p>
+    </section>
+
+    <section class="card mapCard">
+      <h2>Harita</h2>
+      <div id="map"></div>
+    </section>
+
+    <section class="card">
+      <h2>Aktif eşleşmeler</h2>
+      <div id="shares" class="list empty">Henüz eşleşme yok.</div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
